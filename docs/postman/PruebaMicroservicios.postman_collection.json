@@ -1,0 +1,247 @@
+{
+	"info": {
+		"_postman_id": "f80760a0-b232-4cb2-8475-8ad34b4c1efe",
+		"name": "PruebaMicroservicios",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "11049958"
+	},
+	"item": [
+		{
+			"name": "http://localhost:8080/movimientos?cuentaId=1&tipo=D&valor=50",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/movimientos?cuentaId=1&tipo=D&valor=50",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"movimientos"
+					],
+					"query": [
+						{
+							"key": "cuentaId",
+							"value": "1"
+						},
+						{
+							"key": "tipo",
+							"value": "D"
+						},
+						{
+							"key": "valor",
+							"value": "50"
+						}
+					]
+				},
+				"description": "Movimientos cuenta"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/clientes",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "default"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"clienteId\": \"C003\",\r\n  \"contrasena\": \"1245\",\r\n  \"estado\": true,\r\n  \"nombre\": \"Juan Osorio\",\r\n  \"genero\": \"M\",\r\n  \"edad\": 40,\r\n  \"identificacion\": \"1012345677\",\r\n  \"direccion\": \"13 junio y Equinoccial\",\r\n  \"telefono\": \"098874587\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8080/clientes",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"clientes"
+					]
+				},
+				"description": "Creacion clientes"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/clientes",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/clientes",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"clientes"
+					]
+				},
+				"description": "Consultar clientes"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/movimientos/reportes?clienteId=51&desde=2025-10-01&hasta=2025-10-31",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/movimientos/reportes?clienteId=51&desde=2025-10-01&hasta=2025-10-31",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"movimientos",
+						"reportes"
+					],
+					"query": [
+						{
+							"key": "clienteId",
+							"value": "51"
+						},
+						{
+							"key": "desde",
+							"value": "2025-10-01"
+						},
+						{
+							"key": "hasta",
+							"value": "2025-10-31"
+						}
+					]
+				},
+				"description": "Reporte movimentos"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/cuentas?1",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/cuentas?1",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"cuentas"
+					],
+					"query": [
+						{
+							"key": "1",
+							"value": null
+						}
+					]
+				},
+				"description": "Consulta cuenta por id cuenta"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/movimientos",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/movimientos",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"movimientos"
+					]
+				},
+				"description": "Listar movimientos"
+			},
+			"response": []
+		},
+		{
+			"name": "http://localhost:8080/cuentas/",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"numeroCuenta\": \"1234567890\",\r\n  \"tipoCuenta\": \"Ahorros\",\r\n  \"saldoInicial\": 1500.00,\r\n  \"estado\": true,\r\n  \"cliente\": {\r\n    \"id\": 151\r\n  }\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/cuentas/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"cuentas",
+						""
+					]
+				},
+				"description": "Crear cuenta"
+			},
+			"response": []
+		}
+	]
+}
